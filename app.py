@@ -5,23 +5,14 @@ from flask import Flask, jsonify, request, send_from_directory
 from jobfeed.feed import load, search
 
 BASE_DIR = Path(__file__).resolve().parent
-app = Flask(__name__)
+SITE_DIR = BASE_DIR / "site"
+app = Flask(__name__, static_folder=SITE_DIR, static_url_path="")
 JOBS = load(BASE_DIR / "data" / "jobs.json")
 
 
 @app.get("/")
 def index():
-    return send_from_directory(BASE_DIR, "index.html")
-
-
-@app.get("/styles.css")
-def styles():
-    return send_from_directory(BASE_DIR, "styles.css")
-
-
-@app.get("/app.js")
-def script():
-    return send_from_directory(BASE_DIR, "app.js")
+    return send_from_directory(SITE_DIR, "index.html")
 
 
 @app.get("/data/jobs.json")

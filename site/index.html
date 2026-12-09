@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beep Fresher Job Feed</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Fresher Job Feed</h1>
+      <p id="result-count" class="result-count" aria-live="polite">Loading roles…</p>
+    </header>
+    <p class="sample-note">Fictional job listings for Beep’s engineering task.</p>
+
+    <section class="filters" aria-label="Filter job listings">
+      <div class="field search-field">
+        <label for="search-input">Search roles or companies</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="e.g. analyst, developer"
+          autocomplete="off"
+          disabled
+        />
+      </div>
+
+      <div class="filter-row">
+        <div class="field city-field">
+          <label for="city-filter">City</label>
+          <select id="city-filter" disabled>
+            <option value="">All cities</option>
+          </select>
+        </div>
+
+        <button id="reset-filters" class="reset-btn" type="button" hidden>
+          Reset filters
+        </button>
+      </div>
+    </section>
+
+    <main id="feed-container" class="feed" aria-label="Job listings">
+      <div class="state-box" role="status">Loading fresher jobs…</div>
+    </main>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,7 +1,8 @@
 # Notes
-- City alias lookup used the original casing, so "Bangalore" missed the Bengaluru mapping. It now folds case before alias lookup.
-- Experience parsing took the last number in a range. "0-2 yrs" and "1-3 years" now yield 0 and 1.
-- Dedupe compared raw strings. It now keys on trimmed, case-folded company and title and the canonical city.
-- Discarded later duplicate rows from the feed. The first listing keeps its original URL and metadata.
-- Built a mobile-first frontend (`index.html`, `styles.css`, `app.js`) that cleans `data/jobs.json`, sorts newest-first, and filters by city and search query.
-- Avoided a JS framework/build step in favor of zero-build static files that deploy directly to Vercel/GitHub Pages.
+- City alias lookup missed mixed-case inputs. It now folds case before resolving aliases.
+- Experience parsing took the last number in each range. It now uses the smallest number.
+- Duplicate detection compared raw fields. It now normalizes company, title, and city and keeps the first copy.
+- The static build uses the repaired Python feed to generate 164 fresher listings, newest first.
+- The mobile-first page filters by city and title or company and includes reset, empty, and retry states.
+- Removed the duplicate root-level UI and links to the fictional listing URLs. Flask serves the same page from site/.
+- The deployed feed is a snapshot. Regenerate it when the supplied data or Python feed rules change.
