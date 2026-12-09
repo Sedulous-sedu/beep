@@ -3,5 +3,5 @@
 - Experience parsing took the last number in a range. "0-2 yrs" and "1-3 years" now yield 0 and 1.
 - Dedupe compared raw strings. It now keys on trimmed, case-folded company and title and the canonical city.
 - Discarded later duplicate rows from the feed. The first listing keeps its original URL and metadata.
-- Added backend search and a Flask endpoint with freshers by default and newest-first results.
-- The 325-row dataset stays in memory and each request scans it. The API returns all matches in one response.
+- Built a mobile-first frontend (`index.html`, `styles.css`, `app.js`) that cleans `data/jobs.json`, sorts newest-first, and filters by city and search query.
+- Avoided a JS framework/build step in favor of zero-build static files that deploy directly to Vercel/GitHub Pages.
